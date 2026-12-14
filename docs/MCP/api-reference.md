@@ -79,6 +79,36 @@ var servers = XncfRegisterManager.McpServerInfoCollection.Values;
 
 This collection is in-process runtime state, not a persistent service registry.
 
+## `IMcpEndpointGateway`
+
+The abstraction package exposes the reusable client capability used by other
+modules:
+
+```csharp
+public interface IMcpEndpointGateway
+{
+    Task<IReadOnlyList<McpEndpointDescriptor>> ListEndpointsAsync(
+        bool onlyEnabled = true,
+        CancellationToken cancellationToken = default);
+    Task<McpEndpointSaveResult> SaveEndpointAsync(
+        McpEndpointSaveRequest request,
+        CancellationToken cancellationToken = default);
+    Task<McpEndpointTestResult> TestEndpointAsync(
+        int endpointId,
+        CancellationToken cancellationToken = default);
+    Task<McpToolCallResult> CallToolAsync(
+        int endpointId,
+        string toolName,
+        IReadOnlyDictionary<string, string?> arguments,
+        CancellationToken cancellationToken = default);
+}
+```
+
+Descriptors deliberately omit raw `AuthConfig`. They include endpoint identity,
+transport metadata, latest test state and the discovered tool schema. The MCP
+implementation owns credential protection, transport creation and timeout
+handling.
+
 ## Current MCP Manager endpoint
 
 ```text

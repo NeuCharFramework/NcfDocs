@@ -2,7 +2,7 @@
 
 <img src="./images/logo.png" width="300" />
 
-NeuCharFramework (hereinafter referred to as NCF) is a comprehensive framework for building foundational projects, including basic caching, database, models, validation, and supporting management backend. It is modular and highly extensible.
+NeuCharFramework (NCF) is an enterprise-grade, general-purpose .NET platform for building AI-native applications. Built on DDD and a highly modular XNCF architecture, it lets developers compose AI models, knowledge bases and RAG, prompts, agent collaboration, function calling, MCP, workflows, sandboxes, and Workspace capabilities as needed. It also provides enterprise infrastructure for caching, databases, repositories, services, validation, permissions, multi-tenancy, and administration, helping developers build business systems that can evolve over time.
 
 > The current NCF development baseline targets .NET 10. Frontend/backend separation uses the same module, permission, and dynamic Web API capabilities. When upgrading an older project, verify the SDK, package versions, and frontend API contracts together.
 

@@ -18,7 +18,7 @@ features:
     details: Provides framework templates, ready to use, one-click installation.
 
   - title: AI Native Framework
-    details: Uses AI to build the system, providing an intelligent development experience. Integrates basic AI capabilities for easy AI application development.
+    details: Compose AI models, knowledge bases and RAG, agents, function calling, MCP, workflows, and controlled execution environments to build truly AI-native applications.
 
   - title: Modular Design
     details: Highly modular design, freely combinable and extensible. Each functional module can be independently developed, tested, integrated, and deployed.

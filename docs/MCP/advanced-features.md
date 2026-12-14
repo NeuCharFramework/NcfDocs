@@ -56,6 +56,33 @@ A module may override `AddMcpServer()` or `UseMcpServer()`, but it then owns:
 
 ## Production security checklist
 
+### Managed client credentials
+
+MCP client Endpoints support authenticated HTTP/SSE connections. The module
+stores the complete authentication JSON with ASP.NET Core Data Protection and
+uses it only at the transport boundary. Supported forms include:
+
+```json
+{ "token": "bearer-token" }
+{ "headerName": "X-API-Key", "value": "api-key" }
+{ "headers": { "X-Tenant": "tenant-a" } }
+{ "username": "service-user", "password": "password" }
+```
+
+The Endpoint management API redacts credentials and returns `authConfigured`.
+An empty update value preserves the saved secret, while a new non-empty value
+rotates it. Keep provider tokens outside source control and application logs.
+
+### Reuse from other modules
+
+Modules that need MCP capabilities should depend on
+`Senparc.Xncf.MCP.Abstractions` and consume `IMcpEndpointGateway` instead of
+opening `HttpClientTransport` or duplicating credential handling. The contract
+provides endpoint discovery, create/update, connectivity tests, tool discovery
+and tool calls with redacted metadata. `Senparc.Xncf.Connectors` is the first
+consumer: an MCP Endpoint becomes a connector type and each discovered tool
+becomes an individually authorizable action.
+
 The current default route does not enforce the `McpAccessToken` query value.
 Deployments should explicitly implement and verify:
 

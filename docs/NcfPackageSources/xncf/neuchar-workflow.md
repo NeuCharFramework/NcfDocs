@@ -256,7 +256,14 @@ for host-wide background tenant scope conventions.
 
 ### 2.2 Interval and Webhook
 
-The module's background service scans due, enabled interval workflows. The minimum interval is 60 seconds, so it is suitable for periodic work rather than a sub-second real-time queue.
+The module's background service scans due, enabled interval workflows. The
+trigger supports either a fixed interval (minimum 60 seconds) or **daily at a
+fixed time**. Daily schedules use an IANA time-zone name such as
+`Asia/Shanghai`, calculate the next run in that local time zone, and retain the
+due time while the host is offline. When NCF starts later, the workflow runs
+once for the missed slot and advances to the next day. The computer must
+therefore be running for exact-time execution; NCF cannot wake a powered-off
+operating system by itself.
 
 After saving a Webhook workflow, the editor shows a URL and an access token. Send the token in `X-NeuChar-Webhook-Token` (recommended) or the `token` query parameter. The method may be limited to `GET`, `POST`, or unrestricted.
 

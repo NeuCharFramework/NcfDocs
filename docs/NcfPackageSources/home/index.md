@@ -21,13 +21,15 @@ Template users.
 
 1. Finish [Beginner Quickstart (60 Minutes)](./beginner-quickstart.md)
 2. Understand repository boundaries in [Project Relationships, Synchronization, and Release](./project-relationships.md)
-3. Continue with [NCF Capability Source Deep Dive](./capability-guide.md)
-4. Complete module source understanding with [XNCF Extension Library Guide](./xncf-extension-modules.md)
-5. Use the [complete solution project map](./solution-project-map.md) to locate every project in `NcfPackageSources_Include_NcfWebAdminBaseline.sln`, including `Senparc.Web`, Admin, and all XNCF modules.
+3. Follow [NCF Template Projection and Release Validation](./template-projection.md) when maintaining or releasing the independent Template repository
+4. Continue with [NCF Capability Source Deep Dive](./capability-guide.md)
+5. Complete module source understanding with [XNCF Extension Library Guide](./xncf-extension-modules.md)
+6. Use the [complete solution project map](./solution-project-map.md) to locate every project in `NcfPackageSources_Include_NcfWebAdminBaseline.sln`, including `Senparc.Web`, Admin, and all XNCF modules.
 
 ## What You Will Get From This Guide
 
 - A clear map of where `NcfPackageSources` sits in the NCF architecture.
+- A reproducible workflow for projecting source-referencing Baseline content into the package-referencing NCF Template.
 - Direct entry points for core libraries, system modules, AI modules, and operations modules.
 - Scenario-based paths (AI/RAG, module lifecycle, multi-database, MCP, release operations).
 - A continuous path from first successful run to open-source collaboration.

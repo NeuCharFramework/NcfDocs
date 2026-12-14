@@ -19,13 +19,15 @@
 
 1. 先完成：[新手快速上手（60 分钟）](./beginner-quickstart.md)
 2. 理清仓库边界：[项目关系、同步与发布](./project-relationships.md)
-3. 再进入：[NCF 核心能力源码详解](./capability-guide.md)
-4. 补齐模块源码认知：[XNCF 扩展库说明（Senparc.Xncf.xxx）](./xncf-extension-modules.md)
-5. 使用[完整解决方案项目地图](./solution-project-map.md)，按项目定位 `NcfPackageSources_Include_NcfWebAdminBaseline.sln` 中的全部项目，包括 `Senparc.Web`、Admin 和全部 XNCF 模块。
+3. 维护或发布独立 Template 时阅读：[NCF Template 投影与发布验证](./template-projection.md)
+4. 再进入：[NCF 核心能力源码详解](./capability-guide.md)
+5. 补齐模块源码认知：[XNCF 扩展库说明（Senparc.Xncf.xxx）](./xncf-extension-modules.md)
+6. 使用[完整解决方案项目地图](./solution-project-map.md)，按项目定位 `NcfPackageSources_Include_NcfWebAdminBaseline.sln` 中的全部项目，包括 `Senparc.Web`、Admin 和全部 XNCF 模块。
 
 ## 你可以从这份文档得到什么
 
 - 快速理解 `NcfPackageSources` 在 NCF 体系中的定位和边界。
+- 获得一套可重复的 Baseline 到 NCF Template 投影和发布验证流程。
 - 直接定位“基础库 vs 系统模块 vs AI 模块 vs 运维模块”的源码入口。
 - 按场景落地（AI/RAG、模块安装管理、多数据库、MCP、发布运维）。
 - 获取从“首次跑通”到“参与开源共建”的连续路径。

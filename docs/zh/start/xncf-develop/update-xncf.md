@@ -18,10 +18,10 @@ Xncf 模块使用版本号来识别版本更新。
 
 `【模块管理】页面`
 
-<img src="https://weixin.senparc.com/images/NCF/XncfModules/08.png" />
+<img src="https://dev.senparc.com/images/NCF/XncfModules/08.png" />
 
 或 `模块详情页面`
 
-<img src="https://weixin.senparc.com/images/NCF/XncfModules/09.png" />
+<img src="https://dev.senparc.com/images/NCF/XncfModules/09.png" />
 
 点击【立即安装】即可完成新版本的升级！

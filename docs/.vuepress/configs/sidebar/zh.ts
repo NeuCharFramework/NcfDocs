@@ -118,6 +118,7 @@ export const sidebarZh: SidebarConfig = {
         '/zh/NcfPackageSources/home/beginner-quickstart',
         '/zh/NcfPackageSources/home/index.md',
         '/zh/NcfPackageSources/home/project-relationships',
+        '/zh/NcfPackageSources/home/template-projection',
         '/zh/NcfPackageSources/home/version-upgrade-notes',
         '/zh/NcfPackageSources/home/solution-project-map',
       ],
