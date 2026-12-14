@@ -34,6 +34,53 @@ In the AdminChat launcher, select a Workspace before enabling **Allow AI file wr
 Python requires write permission, runs `.py` files inside that Workspace and prefers its `.venv`.
 This help describes session authorization, not the Workspace creation/upload page.
 
+### Enable Python and troubleshoot a disabled option
+
+1. Configure the Workspace runtime on the server running NCF. The default
+   `NativeAgent` has `AllowNativeExecution=false`; selecting NativeAgent alone
+   does not enable execution. Docker isolation below is recommended for production.
+   Only in a fully trusted environment, set the site's effective configuration to:
+
+   ```json
+   {
+     "SenparcXncfWorkspace": {
+       "RuntimeProvider": "NativeAgent",
+       "AllowNativeExecution": true
+     }
+   }
+   ```
+
+   Native execution is not an OS sandbox: Python can access files outside the
+   Workspace and the network with the site's service-account permissions. Ensure
+   that account can start the Workspace Agent and has Python on its `PATH`. If
+   `AllowedCommands` is customized, retain the interpreter name (`python3` or
+   `python` on macOS/Linux; `py` or `python` on Windows).
+2. Alternatively, install and start Docker, prepare an image containing both the
+   Workspace Agent **and Python**, and set `SenparcXncfWorkspace:RuntimeProvider`
+   to `Docker` and `SenparcXncfWorkspace:DockerImage` to that image. The
+   Dockerfile in the build example below does not explicitly install Python;
+   check the image for an interpreter and prepare an image with Python if needed.
+   Containers have no network, so prepare dependencies in advance and ensure
+   Docker can access the Workspace directory. An enabled runtime status does not
+   prove Docker or Python is actually available.
+3. Restart the site to load its configuration and refresh Chat. Sign in as a
+   super administrator, create or select a Workspace you own, enable **Allow AI
+   file writes**, then **Allow AI to execute Python**, and start the session.
+   For an existing session already bound to a Workspace, use its Workspace
+   permissions control at the top of the chat and save both permissions. If the
+   session has no Workspace, start a new one with a Workspace selected.
+4. Ask a model that supports tool calling to create and run a simple `.py` file
+   in the Workspace and check its output. If the option remains disabled, check
+   super-admin status, Workspace selection, write permission, and the effective
+   server configuration, including environment or deployment overrides. If it
+   can be selected but execution fails, check the Agent, Python, allowlist,
+   Docker image, and server logs. Permission alone neither installs Python nor
+   guarantees model tool-calling support.
+
+The Agent prefers an existing Workspace `.venv` interpreter that is not a
+symbolic link; otherwise it uses an allowed system interpreter. The Python tool
+executes only `.py` files within the Workspace.
+
 When troubleshooting a denied operation, check in order: the selected Workspace, the session's
 read/write/CLI flags, the administrator's ownership or super-admin scope, and the selected
 runtime. Uploading a file does not enable Python or command execution; enabling Docker does
