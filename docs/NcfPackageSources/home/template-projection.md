@@ -145,7 +145,8 @@ checkout, use source versions and a private local feed:
 
 ```bash
 tools/NcfTemplateProjection/run-template-projection.sh generate \
-  --target-root /path/to/clean/ncf-backend \
+  --target-root /path/to/clean/NCF/src/back-end \
+  --target-repository-root /path/to/clean/NCF \
   --package-version-mode source \
   --pack-local-packages
 ```
