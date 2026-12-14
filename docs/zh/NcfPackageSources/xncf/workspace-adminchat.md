@@ -33,6 +33,45 @@ AdminChat 创建入口中先选择 Workspace，再分别勾选“允许 AI 写�
 Python 选项依赖写入权限，只执行 Workspace 内的 `.py` 文件，并优先使用该 Workspace 的 `.venv`。
 这个问号解释会话授权，不负责创建或上传工作区文件。
 
+### 开启 Python 和排查灰色选项
+
+1. 在运行 NCF 的服务器上配置 Workspace 运行时。默认 `NativeAgent` 的
+   `AllowNativeExecution` 为 `false`，仅选择 NativeAgent 不会开启执行。
+   生产环境建议使用下述 Docker 隔离方案；仅在完全信任代码和运行环境时，
+   才可在站点实际生效的配置中设置：
+
+   ```json
+   {
+     "SenparcXncfWorkspace": {
+       "RuntimeProvider": "NativeAgent",
+       "AllowNativeExecution": true
+     }
+   }
+   ```
+
+   原生执行不是操作系统沙箱：Python 可以以站点服务账号的权限访问工作区之外的
+   文件及网络。确认该账号可启动 Workspace Agent，且其运行环境的 `PATH` 中有
+   可用的 Python；如果自定义了 `AllowedCommands`，还要保留相应解释器名称
+   （macOS/Linux 的 `python3` 或 `python`，Windows 的 `py` 或 `python`）。
+2. 或使用 Docker：安装并启动 Docker，准备包含 Workspace Agent **和 Python**
+   的镜像，并设置 `SenparcXncfWorkspace:RuntimeProvider` 为 `Docker`、
+   `SenparcXncfWorkspace:DockerImage` 为该镜像名称。下文构建示例的
+   Dockerfile 没有显式安装 Python；先检查镜像中的解释器，必要时准备包含
+   Python 的镜像。容器无网络，所需 Python 依赖须预先准备；还需确保 Docker
+   能访问工作区目录。运行时显示已启用不代表 Docker 或解释器已实际可用。
+3. 重启站点以加载配置，并刷新 Chat。以超级管理员登录，创建或选择本人拥有的
+   Workspace，先勾选“允许 AI 写入文件”，再勾选“允许 AI 执行 Python”并开始会话。
+   对已绑定 Workspace 的现有会话，也可点击会话顶部的 Workspace 权限设置，
+   勾选上述权限并保存；未绑定 Workspace 的现有会话需新建并绑定。
+4. 请支持工具调用的模型在 Workspace 中创建并执行一个简单的 `.py` 文件，
+   检查输出。如果选项仍为灰色，依次检查超级管理员身份、Workspace 选择、
+   写入权限和服务端实际生效的运行时配置；检查是否有环境变量或部署配置覆盖。
+   如果选项可选但执行失败，检查 Agent、Python、允许列表、Docker 镜像及服务日志。
+   勾选权限不会保证模型支持工具调用，也不会安装 Python。
+
+Agent 优先使用 Workspace 内存在且不是符号链接的 `.venv` 解释器，否则使用
+允许列表中的系统解释器。模型只能通过 Python 工具执行工作区内的 `.py` 文件。
+
 排查操作被拒绝时，按顺序检查：当前选择的 Workspace、会话的读/写/CLI 开关、
 管理员是否拥有该工作区或具备超级管理员范围，以及所选运行时。
 上传文件不会开启 Python 或命令执行；启用 Docker 也不会自动授予模型使用 Docker 的权限。
@@ -66,7 +105,7 @@ Workspace 权限分为三档：
 3. 写入：在只读基础上允许写文件和创建目录；
 4. 执行：只有隔离运行时或明确允许的受信任 NativeAgent 才能执行 Python/白名单命令。
 
-写入和 CLI 默认关闭，必须由超级管理员在创建会话时明确勾选。权限保存在会话中，不能由模型或普通用户临时提升。
+写入和 CLI 默认关闭，必须由超级管理员在创建会话时或现有会话的 Workspace 权限设置中明确勾选。权限保存在会话中，不能由模型或普通用户临时提升。
 
 ## 运行时与安全等级
 
