@@ -115,6 +115,7 @@ export const sidebarEn: SidebarConfig = {
         '/NcfPackageSources/home/beginner-quickstart',
         '/NcfPackageSources/home/index.md',
         '/NcfPackageSources/home/project-relationships',
+        '/NcfPackageSources/home/template-projection',
         '/NcfPackageSources/home/version-upgrade-notes',
         '/NcfPackageSources/home/solution-project-map',
       ],

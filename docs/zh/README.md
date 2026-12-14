@@ -17,7 +17,7 @@ features:
     details: 提供框架模板，开箱即用，一键安装。
 
   - title: AI 原生框架
-    details: 使用 AI 构建系统，提供智能化的开发体验。同时集成 AI 基础能力，轻松开发 AI 应用。
+    details: 整合 AI 模型、知识库与 RAG、智能体、Function Calling、MCP、工作流及可控运行环境，帮助开发者构建真正的 AI 原生应用。
 
   - title: 模块化设计
     details: 高度模块化设计，自由组合、自行扩展。每个功能模块都可以独立开发、测试、集成、部署。

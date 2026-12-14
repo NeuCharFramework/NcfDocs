@@ -53,6 +53,29 @@ services.AddMcpServer(...)
 
 ## 生产安全清单
 
+### 统一管理客户端凭据
+
+MCP 客户端 Endpoint 支持带鉴权的 HTTP/SSE 连接。模块会使用 ASP.NET Core Data
+Protection 加密保存完整鉴权 JSON，并且只在 transport 边界解密使用。支持：
+
+```json
+{ "token": "bearer-token" }
+{ "headerName": "X-API-Key", "value": "api-key" }
+{ "headers": { "X-Tenant": "tenant-a" } }
+{ "username": "service-user", "password": "password" }
+```
+
+Endpoint 管理 API 会脱敏，只返回 `authConfigured`。更新时传空值表示继续使用已保存
+密钥，传入非空新值则轮换。不要把外部服务 Token 写入源码或日志。
+
+### 给其他模块复用
+
+需要 MCP 能力的模块应依赖 `Senparc.Xncf.MCP.Abstractions` 并注入
+`IMcpEndpointGateway`，不要重复创建 `HttpClientTransport` 或实现第二套凭据逻辑。
+该契约统一提供 Endpoint 发现、新增/更新、连接测试、工具发现和工具调用。
+`Senparc.Xncf.Connectors` 已作为首个消费者：一个 MCP Endpoint 会成为一种连接器，
+发现到的每个工具则成为可以单独授权的动作。
+
 当前默认路由不执行 `McpAccessToken` 查询参数校验。部署方应显式实现并验证：
 
 1. 在可信反向代理或应用层完成身份认证。

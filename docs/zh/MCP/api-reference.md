@@ -77,6 +77,33 @@ var servers = XncfRegisterManager.McpServerInfoCollection.Values;
 
 集合是进程内运行时状态，不是持久化的服务注册中心。
 
+## `IMcpEndpointGateway`
+
+抽象包对外提供供其他模块复用的 MCP 客户端能力：
+
+```csharp
+public interface IMcpEndpointGateway
+{
+    Task<IReadOnlyList<McpEndpointDescriptor>> ListEndpointsAsync(
+        bool onlyEnabled = true,
+        CancellationToken cancellationToken = default);
+    Task<McpEndpointSaveResult> SaveEndpointAsync(
+        McpEndpointSaveRequest request,
+        CancellationToken cancellationToken = default);
+    Task<McpEndpointTestResult> TestEndpointAsync(
+        int endpointId,
+        CancellationToken cancellationToken = default);
+    Task<McpToolCallResult> CallToolAsync(
+        int endpointId,
+        string toolName,
+        IReadOnlyDictionary<string, string?> arguments,
+        CancellationToken cancellationToken = default);
+}
+```
+
+Descriptor 不包含原始 `AuthConfig`，只返回 Endpoint 身份、传输信息、最近测试状态
+和已发现工具 schema。凭据保护、transport 创建和超时控制由 MCP 实现模块负责。
+
 ## 当前 MCP Manager 端点
 
 ```text

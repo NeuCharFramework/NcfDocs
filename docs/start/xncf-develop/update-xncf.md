@@ -18,10 +18,10 @@ You only need to reference the latest dll (or install the nuget package), and th
 
 `【Module Management】page`
 
-<img src="https://weixin.senparc.com/images/NCF/XncfModules/08.png" />
+<img src="https://dev.senparc.com/images/NCF/XncfModules/08.png" />
 
 or `Module Details Page`
 
-<img src="https://weixin.senparc.com/images/NCF/XncfModules/09.png" />
+<img src="https://dev.senparc.com/images/NCF/XncfModules/09.png" />
 
 Click 【Install Now】 to complete the upgrade to the new version!

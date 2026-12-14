@@ -19,3 +19,18 @@ MCP 协议及 Server 开发方式另见 [MCP 模块](../../MCP/home/index.md)。
 列表的启用开关与“测试”不同；最近测试状态、工具数量和详情用于诊断连接。
 连接或调用工具前核对目标端点。列表中存在地址不代表匿名或公网可访问。
 参见 [MCP 基础使用](../../MCP/basic-usage.html)。
+
+## 凭据处理与 Connector 互操作
+
+MCP 鉴权 JSON 在持久化前通过 ASP.NET Core Data Protection 加密。Endpoint
+列表接口只返回 `authConfigured`，不再返回 Token 或原始鉴权 JSON。编辑时留空
+表示继续使用已有凭据，输入新 Token 则执行轮换。旧版本已存在的明文记录仍可读取，
+并会在下一次保存时迁移为加密存储。
+
+MCP 模块通过 `Senparc.Xncf.MCP.Abstractions` 发布 `IMcpEndpointGateway`。
+其他模块只需要依赖抽象包，即可读取脱敏 Endpoint 元数据、测试连接并调用已发现
+工具，不需要引用 MCP 的具体实现。Connector 正是通过这个边界动态生成 MCP
+连接器，并在页面中支持从模板快速创建。
+
+Connector 的动作授权是叠加式约束：MCP 连接只负责访问远端服务；Connector
+的启用动作列表和 Agent/Chat 绑定决定调用者最终可以暴露哪些工具。

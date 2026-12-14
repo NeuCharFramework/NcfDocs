@@ -2,7 +2,7 @@
 
 <img src="./images/logo.png" width="300" />
 
-NeuCharFramework(NCF) 是一整套可用于构建基础项目的框架，包含了基础的缓存、数据库、模型、验证及配套管理后台，模块化，具有高度的可扩展性和耐造性。
+NeuCharFramework（NCF）是一套面向 AI 原生应用的企业级通用 .NET 基础平台，以 DDD 和 XNCF 高度模块化架构为底座，按需组合 AI 模型、知识库与 RAG、Prompt、智能体协作、Function Calling、MCP、工作流、沙箱与 Workspace 等能力；同时提供缓存、数据库、仓储、服务、验证、权限、多租户及管理后台等企业级基础设施，帮助开发者快速构建、持续扩展经得起长期演进的业务系统。
 
 NCF Web 项目模板：[![Senparc.NCF.Template](https://img.shields.io/nuget/vpre/Senparc.NCF.Template?label=Senparc.NCF.Template)](https://www.nuget.org/packages/Senparc.NCF.Template/)
 
@@ -53,7 +53,7 @@ Apache License V2.0
 
 > NCF 由盛派（Senparc）团队多年迭代的 SenparcCore 整理而来，现已演进为面向 .NET 10 的高度模块化框架，并在多类大中型应用中持续验证。欢迎提交反馈、文档与代码贡献。
 
-<center><img src="https://weixin.senparc.com/images/NCF/login.jpg" /></center>
+<center><img src="https://dev.senparc.com/images/NCF/login.jpg" /></center>
 
 > 我们欢迎第三方开源组件提供自己的解决方案，我们将会测试并集成到 NCF 中。
 
