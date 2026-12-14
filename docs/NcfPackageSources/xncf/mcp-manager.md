@@ -28,8 +28,8 @@ MCP authentication JSON is protected by ASP.NET Core Data Protection before
 persistence. Endpoint list APIs return only `authConfigured`; they no longer
 return the token or raw authentication JSON. Editing with a blank token keeps
 the existing credential, while entering a new token rotates it. Existing
-plaintext records remain readable and are migrated to protected storage the
-next time they are saved.
+plaintext records remain readable. To protect a legacy record, re-enter or rotate
+its credential; saving with a blank token leaves the stored value unchanged.
 
 The MCP module publishes `IMcpEndpointGateway` through
 `Senparc.Xncf.MCP.Abstractions`. Other modules can list redacted endpoint
